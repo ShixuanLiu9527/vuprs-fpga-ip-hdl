@@ -1,0 +1,7 @@
+*
+
+!.gitignore
+!./vadc_1.0/hdl/
+!./vcbuffer_1.0/hdl/
+!./vfir_1.0/hdl/
+!./vpdelay_1.0/hdl/
