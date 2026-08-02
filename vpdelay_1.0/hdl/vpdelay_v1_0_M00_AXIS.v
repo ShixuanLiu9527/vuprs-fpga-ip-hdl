@@ -164,18 +164,18 @@
 		if (M_AXIS_ARESETN == 1'b0 || software_rst_sync) begin
 			axis_sent_count <= 0;
 			axis_tdata <= 0;
-			axis_tvalid = FALSE;
-			axis_tlast = FALSE;
+			axis_tvalid <= FALSE;
+			axis_tlast <= FALSE;
 		end else begin
-			axis_tlast = FALSE;
+			axis_tlast <= FALSE;
 			case (axis_state)
 				AXIS_WAIT_FOR_TRIGGER: begin
 					axis_sent_count <= 0;
 					if (trigger_rising_edge) begin
-						axis_tvalid = TRUE;
+						axis_tvalid <= TRUE;
 						axis_tdata <= FRAME_HEADER;  /* ready to send Frame Header */
 					end else begin
-						axis_tvalid = FALSE;
+						axis_tvalid <= FALSE;
 						axis_tdata <= axis_tdata;
 					end
 				end
@@ -195,17 +195,17 @@
 							8'd9: axis_tdata <= 0;
 							default: axis_tdata <= 0;
 						endcase
-						if (axis_sent_count >= FRAME_WORD_NUMBER - 1) axis_tvalid = FALSE;
-						else axis_tvalid = TRUE;
+						if (axis_sent_count >= FRAME_WORD_NUMBER - 1) axis_tvalid <= FALSE;
+						else axis_tvalid <= TRUE;
 					end else begin
-						if (axis_sent_count >= FRAME_WORD_NUMBER) axis_tvalid = FALSE;
-						else axis_tvalid = TRUE;
+						if (axis_sent_count >= FRAME_WORD_NUMBER) axis_tvalid <= FALSE;
+						else axis_tvalid <= TRUE;
 					end
 				end
 				default: begin
 					axis_sent_count <= 0;
 					axis_tdata <= 0;
-					axis_tvalid = FALSE;
+					axis_tvalid <= FALSE;
 				end
 			endcase
 		end

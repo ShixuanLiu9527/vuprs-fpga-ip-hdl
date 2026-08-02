@@ -464,7 +464,7 @@ always @(posedge usr_clk or negedge usr_rst) begin
 
                 if (posedge_trigger && reset_state == RESET_STATE_CREATE_COMPLETE && !one_state_trigger_occur) begin
 
-                    one_state_trigger_occur = TRUE;
+                    one_state_trigger_occur <= TRUE;
 
                 end else begin
 
