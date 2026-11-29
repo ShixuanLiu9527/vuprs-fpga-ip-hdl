@@ -113,7 +113,9 @@
 			   FRAME_STATE__WAIT_FRAME_START      = 3'd2,
 			   FRAME_STATE__WAIT_FRAME_END        = 3'd3;
 
-	localparam MINIUM_SAMPLING_CLK_INCREMENT      = (1000_000_000 / 150_000) / USR_CLK_CYCLE_NS + 1;  // 150 kHz max
+	/* f_sampling = f_clk / (2 * SCI), so SCI_min = ceil(f_clk / (2 * f_max)) = ceil(1e9 / (2 * f_max * T_clk)). */
+	localparam MAXIMUM_SAMPLING_FREQUENCY_HZ      = 120_000;  /* 120 kHz max */
+	localparam MINIUM_SAMPLING_CLK_INCREMENT      = (1000_000_000 / (2 * MAXIMUM_SAMPLING_FREQUENCY_HZ * USR_CLK_CYCLE_NS)) + 1;
 
 	localparam DEFAULT_SAMPLING_FRAMES            = 32'd2048,
 			   DEFAULT_SAMPLING_POINTS            = 32'd2048,

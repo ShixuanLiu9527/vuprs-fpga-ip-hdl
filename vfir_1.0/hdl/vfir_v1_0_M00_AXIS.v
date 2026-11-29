@@ -63,6 +63,7 @@
 	assign M_AXIS_TVALID = (axis_state == AXIS_SEND_DATA);
 	assign M_AXIS_TDATA = axis_tdata;
 	assign M_AXIS_TSTRB = {(C_M_AXIS_TDATA_WIDTH/8){1'b1}};
+	assign M_AXIS_TLAST = FALSE;  /* no packet framing; the DMA completes on descriptor length */
 	assign axis_sending_busy = axis_sending_busy_reg;
 
 	/* SYNC */
