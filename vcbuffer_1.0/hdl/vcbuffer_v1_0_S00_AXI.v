@@ -305,7 +305,8 @@
 	        endcase
 	      end
 		else begin
-			if (freeze_timeout_sync) slv_reg0[0] <= FALSE;  /* timeout, hardware reset */
+			/* Software reset also releases the freeze request so the buffer restarts immediately. */
+			if (software_rst_reg || freeze_timeout_sync) slv_reg0[0] <= FALSE;
 			else slv_reg0[0] <= slv_reg0[0];
 
 			if (software_rst_reg_sync) software_rst_reg <= FALSE;
@@ -476,15 +477,11 @@
 		if (!S_AXI_ARESETN || software_rst_reg) begin
 			freeze_reg <= FALSE;
 		end else begin
-
 			/* Freeze reg != 0, start freeze */
-
 			if (slv_reg0[0] == TRUE) begin
 				if (freeze_timeout) freeze_reg <= FALSE;
 				else freeze_reg <= TRUE;
-
 			/* Release freeze */
-
 			end else begin
 				freeze_reg <= FALSE;
 			end
