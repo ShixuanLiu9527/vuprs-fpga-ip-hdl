@@ -23,4 +23,5 @@ This repository contains the AXI-Stream IP cores used by the VUPRS under-vehicle
 Open or package each core in Vivado through the IP catalog or its `component.xml`, then instantiate it in the system block design.
 
 ---
-shixuanliu2025
+
+_Shixuan Liu 2025_
